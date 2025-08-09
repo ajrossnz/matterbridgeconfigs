@@ -1,0 +1,58 @@
+#this is an example matterbidge.toml file to join IRC and Discord together.
+#naturally you need to change the details in double-hashes (##) for your details!
+#further info on matterbridge here: https://github.com/42wim/matterbridge?tab=readme-ov-file#matterbridge
+[general]
+RemoteNickFormat="[{PROTOCOL}] <{NICK}> "
+
+[irc]
+    [ircserver]
+    server="##ircserver.com:6697##"
+    UseTLS=true
+    UseSASL=false
+    SkipTLSVerify=true
+    Bind=""
+    Charset=""
+    Nick="##nickname-of-your-bot##"
+    RealName="##something like myircbridge##"
+    UserName="##myircbridge##"
+    NickServNick="##nickserv##"
+    NickServPassword="##secret##"
+    NickServUsername="##username##"
+
+[discord]
+    [mydiscord]
+	# https://github.com/42wim/matterbridge/wiki/Discord-bot-setup
+    Token="##Your Discord Token here##"
+    Server="##your Server ID number here##" # copy this from your Discord server by right clicking on your server icon
+    AllowMention=["everyone", "roles", "users"]
+    ShowEmbeds=false
+    UseLocalAvatar=["irc"]
+    UseUserName=true
+    UseDiscriminator=false
+    AutoWebhooks=true
+    EditDisable=false
+    EditSuffix=""
+    IgnoreNicks=""
+    IgnoreMessages=""
+    ReplaceMessages=[]
+    ReplaceNicks=[]
+    ExtractNicks=[]
+    Label=""
+    RemoteNickFormat="[{PROTOCOL}] {NICK} "
+    ShowJoinPart=false
+    StripNick=false
+    ShowTopicChange=false
+    SyncTopic=false
+    MessageClipped="<clipped message>"
+
+[[gateway]]
+name="irctodiscord"
+enable=true
+
+    [[gateway.inout]]
+    account="ircserver"
+    channel="#channelname"  ##swap channelname for your IRC channel, dont' for get the # infront!
+
+    [[gateway.inout]]
+    account="mydiscord"
+    channel="general"  ##swap general for your discord channel name - no # in front of the channel name here!
